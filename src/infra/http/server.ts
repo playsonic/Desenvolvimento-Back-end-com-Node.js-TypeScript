@@ -4,7 +4,7 @@ import {
 	validatorCompiler,
 	type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
-import { ZodError } from 'zod';
+import { AppError } from '../../app/errors/app-error.js';
 import { userRoutes } from './routes/user.routes.js';
 
 const server = fastify({
@@ -17,10 +17,8 @@ server.setSerializerCompiler(serializerCompiler);
 server.register(userRoutes);
 
 server.setErrorHandler((error, _request, reply) => {
-	if (error instanceof ZodError)
-		return reply
-			.status(400)
-			.send({ message: 'Validation error.', issues: error.message });
+	if (error instanceof AppError)
+		return reply.status(error.statusCode).send({ message: error.message });
 
 	server.log.error(error);
 

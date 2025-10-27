@@ -9,21 +9,14 @@ export class CreateUserController {
 		request: FastifyRequest<{ Body: CreateUserBody }>,
 		reply: FastifyReply,
 	): Promise<FastifyReply> {
-		try {
-			const { email, name, password } = request.body;
+		const { email, name, password } = request.body;
 
-			const output = await this.createUserUseCase.execute({
-				email,
-				name,
-				password,
-			});
+		const output = await this.createUserUseCase.execute({
+			email,
+			name,
+			password,
+		});
 
-			return reply.status(201).send(output);
-		} catch (error) {
-			if (error instanceof Error)
-				return reply.status(400).send({ message: error.message });
-
-			return reply.status(500).send({ message: 'Internal server error' });
-		}
+		return reply.status(201).send(output);
 	}
 }

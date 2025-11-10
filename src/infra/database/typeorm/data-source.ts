@@ -1,5 +1,5 @@
+import { env, isDev, isTest } from 'config/env.js';
 import { DataSource } from 'typeorm';
-import { env, isDev } from '../../../config/env.js';
 import { UserModel } from './models/user.model.js';
 
 export const AppDataSource = new DataSource({
@@ -8,9 +8,9 @@ export const AppDataSource = new DataSource({
 	port: env.DB_PORT,
 	username: env.DB_USER,
 	password: env.DB_PASS,
-	database: env.DB_NAME,
+	database: isTest ? `${env.DB_NAME}_test` : env.DB_NAME,
 
-	synchronize: isDev,
+	synchronize: isDev || isTest,
 	logging: isDev,
 
 	entities: [UserModel],

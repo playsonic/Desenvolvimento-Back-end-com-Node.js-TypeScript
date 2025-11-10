@@ -4,15 +4,17 @@
 		// File Layout
 		"rootDir": "./src",
 		"outDir": "./dist",
+		"baseUrl": "src",
 
 		// Environment Settings
 		// See also https://aka.ms/tsconfig/module
 		"module": "nodenext",
 		"target": "esnext",
+		"moduleResolution": "nodenext",
 		// "types": [],
 		// For nodejs:
 		"lib": ["esnext"],
-		"types": ["node"],
+		"types": ["node", "vitest/globals"],
 		// and npm install -D @types/node
 
 		// Other Outputs
@@ -42,5 +44,6 @@
 		"skipLibCheck": true,
 		"emitDecoratorMetadata": true,
 		"experimentalDecorators": true
-	}
+	},
+	"include": ["src"]
 }

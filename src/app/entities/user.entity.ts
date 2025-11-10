@@ -1,14 +1,15 @@
-import { randomUUID } from 'node:crypto';
-import { hash } from 'bcrypt';
+import { Email } from './value-objects/email.vo.js';
+import { Password } from './value-objects/password.vo.js';
+import { UniqueEntityID } from './value-objects/unique-entity-id.vo.js';
 
 interface UserProps {
 	name: string;
-	email: string;
-	password: string;
+	email: Email;
+	password: Password;
 }
 
 export class User {
-	private _id: string;
+	private _id: UniqueEntityID;
 	private props: UserProps;
 	private _createdAt: Date;
 	private _updatedAt: Date;
@@ -21,7 +22,7 @@ export class User {
 		updatedAt?: Date,
 		deletedAt?: Date,
 	) {
-		this._id = id ?? randomUUID();
+		this._id = UniqueEntityID.create(id);
 		this.props = { email, name, password };
 		this._createdAt = createdAt ?? new Date();
 		this._updatedAt = updatedAt ?? this._createdAt;
@@ -29,42 +30,62 @@ export class User {
 	}
 
 	public static async create(
-		{ name, email, password }: UserProps,
-		id?: string,
-	): Promise<User> {
-		const userProps: UserProps = {
+		{
 			name,
 			email,
-			password: await hash(password, 10),
-		};
+			password,
+		}: Omit<UserProps, 'email' | 'password'> & {
+			email: string;
+			password: string;
+		},
+		id?: string,
+	): Promise<User> {
+		const userProps = {
+			name,
+			email: Email.create(email),
+			password: await Password.create(password),
+		} satisfies UserProps;
 
 		return new User(userProps, id);
 	}
 
 	public static reconstitute(
-		props: UserProps,
+		{
+			email,
+			name,
+			password,
+		}: Omit<UserProps, 'email' | 'password'> & {
+			email: string;
+			password: string;
+		},
 		id: string,
 		createdAt: Date,
 		updatedAt: Date,
 		deletedAt?: Date,
 	) {
-		return new User(props, id, createdAt, updatedAt, deletedAt);
+		const userProps = {
+			name,
+			email: Email.create(email),
+			password: Password.createFromHash(password),
+		} satisfies UserProps;
+
+		return new User(userProps, id, createdAt, updatedAt, deletedAt);
 	}
 
-	public get id() {
-		return this._id;
+	public get id(): string {
+		return this._id.value;
 	}
 
 	public get name() {
 		return this.props.name;
 	}
 
-	public get email() {
-		return this.props.email;
+	public get email(): string {
+		return this.props.email.value;
 	}
 
-	public get password() {
-		return this.props.password;
+	public get password(): string {
+		return this.props.password.value;
 	}
 
 	public get createdAt() {
@@ -77,5 +98,47 @@ export class User {
 
 	public get deletedAt() {
 		return this._deletedAt;
+	}
+
+	public comparePassword(password: string): Promise<boolean> {
+		return this.props.password.compare(password);
+	}
+
+	private touch() {
+		this._updatedAt = new Date();
+	}
+
+	public changeName(name: string) {
+		this.props.name = name;
+
+		this.touch();
+	}
+
+	public changeEmail(email: string) {
+		this.props.email = Email.create(email);
+
+		this.touch();
+	}
+
+	public async changePassword(plainTextPassword: string) {
+		this.props.password = await Password.create(plainTextPassword);
+
+		this.touch();
+	}
+
+	public delete() {
+		if (this.deletedAt) return;
+
+		this._deletedAt = new Date();
+
+		this.touch();
+	}
+
+	public restore() {
+		if (!this.deletedAt) return;
+
+		this._deletedAt = undefined;
+
+		this.touch();
 	}
 }

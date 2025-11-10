@@ -1,3 +1,4 @@
+import fastifyJwt from '@fastify/jwt';
 import fastify from 'fastify';
 import {
 	serializerCompiler,
@@ -5,14 +6,19 @@ import {
 	type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 import { AppError } from '../../app/errors/app-error.js';
+import { env, isTest } from '../../config/env.js';
 import { userRoutes } from './routes/user.routes.js';
 
 const server = fastify({
-	logger: true,
+	logger: !isTest,
 }).withTypeProvider<ZodTypeProvider>();
 
 server.setValidatorCompiler(validatorCompiler);
 server.setSerializerCompiler(serializerCompiler);
+
+server.register(fastifyJwt, {
+	secret: env.JWT_SECRET,
+});
 
 server.register(userRoutes);
 

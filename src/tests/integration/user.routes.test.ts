@@ -22,9 +22,12 @@ describe('User Routes', () => {
 	describe('POST /users', () => {
 		it('should create a new user and return 201', async () => {
 			const userData = {
-				name: faker.person.fullName(),
+				name: faker.person.firstName(),
 				email: faker.internet.email(),
-				password: faker.internet.password(),
+				password: faker.internet.password({
+					length: 8,
+					prefix: 'a1',
+				}),
 			};
 
 			const response = await server.inject({
@@ -49,9 +52,12 @@ describe('User Routes', () => {
 
 		it('should return 409 when email already exists', async () => {
 			const userData = {
-				name: faker.person.fullName(),
+				name: faker.person.firstName(),
 				email: faker.internet.email(),
-				password: faker.internet.password(),
+				password: faker.internet.password({
+					length: 8,
+					prefix: 'a1',
+				}),
 			};
 
 			// First request to create the user
@@ -74,6 +80,9 @@ describe('User Routes', () => {
 			// const body = response.json();
 
 			expect(response.statusCode).toBe(409);
+
+			const dbLength = await AppDataSource.getRepository(UserModel).count();
+			expect(dbLength).toBe(1);
 		});
 	});
 });

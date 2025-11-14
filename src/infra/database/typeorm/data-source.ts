@@ -1,6 +1,11 @@
-import { env, isDev, isTest } from 'config/env.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { env, isProd, isTest } from 'config/env.js';
 import { DataSource } from 'typeorm';
 import { UserModel } from './models/user.model.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export const AppDataSource = new DataSource({
 	type: 'postgres',
@@ -10,9 +15,9 @@ export const AppDataSource = new DataSource({
 	password: env.DB_PASS,
 	database: isTest ? `${env.DB_NAME}_test` : env.DB_NAME,
 
-	synchronize: isDev || isTest,
-	logging: isDev,
+	synchronize: !isProd,
+	logging: !isTest,
 
 	entities: [UserModel],
-	migrations: [],
+	migrations: [path.join(__dirname, 'migrations', '*.{ts,js}')],
 });

@@ -42,6 +42,7 @@
 		"noUncheckedSideEffectImports": true,
 		"moduleDetection": "force",
 		"skipLibCheck": true,
+		"skipDefaultLibCheck": true,
 		"emitDecoratorMetadata": true,
 		"experimentalDecorators": true
 	},

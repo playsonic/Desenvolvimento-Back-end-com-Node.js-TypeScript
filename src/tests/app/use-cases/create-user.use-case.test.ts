@@ -1,5 +1,5 @@
 import { User } from 'app/entities/user.entity.js';
-import { EmailAlreadyExists } from 'app/errors/application/email-already-exists.error.js';
+import { EmailAlreadyExistsError } from 'app/errors/application/email-already-exists.error.js';
 import { CreateUserUseCase } from 'app/use-cases/create-user.use-case.js';
 import { InMemoryUserRepository } from '../repositories/in-memory-user.repository.js';
 
@@ -29,19 +29,17 @@ describe('Create User Use Case', () => {
 	});
 
 	it('should throw an error if email already exists', async () => {
-		const existingUser = await User.create({
-			name: 'Jane Doe',
-			email: 'jane.doe@example.com',
-			password: 'password123',
-		});
-		userRepository.users.push(existingUser);
-
 		const input = {
 			name: 'John Doe',
 			email: 'jane.doe@example.com',
 			password: 'password456',
 		};
 
-		await expect(sut.execute(input)).rejects.toBeInstanceOf(EmailAlreadyExists);
+		const existingUser = await User.create(input);
+		userRepository.users.push(existingUser);
+
+		await expect(sut.execute(input)).rejects.toBeInstanceOf(
+			EmailAlreadyExistsError,
+		);
 	});
 });

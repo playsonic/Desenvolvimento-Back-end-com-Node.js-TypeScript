@@ -1,3 +1,4 @@
+import fastifyCors from '@fastify/cors';
 import fastifyJwt from '@fastify/jwt';
 import fastify from 'fastify';
 import {
@@ -15,6 +16,10 @@ const server = fastify({
 
 server.setValidatorCompiler(validatorCompiler);
 server.setSerializerCompiler(serializerCompiler);
+
+server.register(fastifyCors, {
+	origin: '*',
+});
 
 server.register(fastifyJwt, {
 	secret: env.JWT_SECRET,

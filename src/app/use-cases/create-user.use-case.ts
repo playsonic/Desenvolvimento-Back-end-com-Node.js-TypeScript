@@ -1,5 +1,5 @@
 import { User } from '../entities/user.entity.js';
-import { EmailAlreadyExists } from '../errors/application/email-already-exists.error.js';
+import { EmailAlreadyExistsError } from '../errors/application/email-already-exists.error.js';
 import type { IUserRepository } from '../repositories/user.repository.js';
 
 interface CreateUserInputDTO {
@@ -21,7 +21,7 @@ export class CreateUserUseCase {
 	async execute(input: CreateUserInputDTO): Promise<CreateUserOutputDTO> {
 		const existing = await this.userRepository.findByEmail(input.email);
 
-		if (existing) throw new EmailAlreadyExists(input.email);
+		if (existing) throw new EmailAlreadyExistsError(input.email);
 
 		const user = await User.create(input);
 

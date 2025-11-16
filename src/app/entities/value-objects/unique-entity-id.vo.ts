@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
+import { v7 } from 'uuid';
 import { InvalidUniqueEntityIdFormat } from '../../errors/domain/invalid-unique-entity-id-format.error.js';
 
 export class UniqueEntityID {
 	public readonly value: string;
 
 	private constructor(value?: string) {
-		this.value = value ?? randomUUID();
+		this.value = value ?? v7();
 
 		Object.freeze(this);
 	}

@@ -15,6 +15,10 @@ export class Email {
 		return new Email(email);
 	}
 
+	public static fromTrusted(email: string): Email {
+		return new Email(email);
+	}
+
 	private static validate(email: string): boolean {
 		if (!email) return false;
 

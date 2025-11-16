@@ -10,6 +10,12 @@ export class InMemoryUserRepository implements IUserRepository {
 		return user ?? null;
 	}
 
+	async findById(id: string): Promise<User | null> {
+		const user = this.users.find((user) => user.id === id);
+
+		return user ?? null;
+	}
+
 	async save(user: User): Promise<void> {
 		const index = this.users.findIndex(({ id }) => id === user.id);
 

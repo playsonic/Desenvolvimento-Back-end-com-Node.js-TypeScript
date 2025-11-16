@@ -1,12 +1,9 @@
-import { User } from '../entities/user.entity.js';
+import IdCollisionError from 'app/errors/application/id-collision.error.js';
+import { User, type UserPrimitiveProps } from '../entities/user.entity.js';
 import { EmailAlreadyExistsError } from '../errors/application/email-already-exists.error.js';
 import type { IUserRepository } from '../repositories/user.repository.js';
 
-interface CreateUserInputDTO {
-	name: string;
-	email: string;
-	password: string;
-}
+type CreateUserInputDTO = UserPrimitiveProps;
 
 interface CreateUserOutputDTO {
 	id: string;
@@ -24,6 +21,9 @@ export class CreateUserUseCase {
 		if (existing) throw new EmailAlreadyExistsError(input.email);
 
 		const user = await User.create(input);
+
+		if (await this.userRepository.findById(user.id))
+			throw new IdCollisionError();
 
 		await this.userRepository.save(user);
 

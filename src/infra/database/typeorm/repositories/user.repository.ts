@@ -13,6 +13,14 @@ export class TypeORMUserRepository implements IUserRepository {
 		await this.ormRepository.save(userModel);
 	}
 
+	async findById(id: string): Promise<User | null> {
+		const userModel = await this.ormRepository.findOneBy({ id });
+
+		if (!userModel) return null;
+
+		return UserMapper.toDomain(userModel);
+	}
+
 	async findByEmail(email: string): Promise<User | null> {
 		const userModel = await this.ormRepository.findOneBy({ email });
 

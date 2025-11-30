@@ -1,6 +1,6 @@
-import { User } from 'app/entities/user.entity.js';
-import { EmailAlreadyExistsError } from 'app/errors/application/email-already-exists.error.js';
-import { CreateUserUseCase } from 'app/use-cases/create-user.use-case.js';
+import { User } from '../../../app/entities/user.entity.js';
+import { EmailAlreadyExistsError } from '../../../app/errors/application/email-already-exists.error.js';
+import { CreateUserUseCase } from '../../../app/use-cases/create-user.use-case.js';
 import { InMemoryUserRepository } from '../repositories/in-memory-user.repository.js';
 
 let userRepository: InMemoryUserRepository;

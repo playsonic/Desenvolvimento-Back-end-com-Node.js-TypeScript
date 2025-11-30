@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { User } from 'app/entities/user.entity.js';
-import { AppError } from 'app/errors/app-error.js';
+import { User } from '../../../app/entities/user.entity.js';
+import { AppError } from '../../../app/errors/app-error.js';
 
 describe('User Entity', () => {
 	it('should create an user', async () => {

@@ -1,6 +1,6 @@
-import IdCollisionError from 'app/errors/application/id-collision.error.js';
 import { User, type UserPrimitiveProps } from '../entities/user.entity.js';
 import { EmailAlreadyExistsError } from '../errors/application/email-already-exists.error.js';
+import IdCollisionError from '../errors/application/id-collision.error.js';
 import type { IUserRepository } from '../repositories/user.repository.js';
 
 type CreateUserInputDTO = UserPrimitiveProps;

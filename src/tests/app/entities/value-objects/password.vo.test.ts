@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { Password } from 'app/entities/value-objects/password.vo.js';
-import { InvalidPasswordError } from 'app/errors/domain/invalid-password.error.js';
+import { Password } from '../../../../app/entities/value-objects/password.vo.js';
+import { InvalidPasswordError } from '../../../../app/errors/domain/invalid-password.error.js';
 
 describe('Password VO', () => {
 	it('should create a password when payload is valid', async () => {

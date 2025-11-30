@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
-import { AppDataSource } from 'infra/database/typeorm/data-source.js';
-import { UserModel } from 'infra/database/typeorm/models/user.model.js';
-import { server } from 'infra/http/server.js';
+import { server } from '../../infra/http/server.js';
+import { AppDataSource } from '../../infra/database/typeorm/data-source.js';
+import { UserModel } from '../../infra/database/typeorm/models/user.model.js';
 
 describe('User Routes', () => {
 	beforeAll(async () => {

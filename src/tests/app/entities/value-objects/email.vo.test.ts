@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { Email } from 'app/entities/value-objects/email.vo.js';
-import { InvalidEmailFormat } from 'app/errors/domain/invalid-email-format.error.js';
+import { InvalidEmailFormat } from '../../../../app/errors/domain/invalid-email-format.error.js';
+import { Email } from '../../../../app/entities/value-objects/email.vo.js';
 
 describe('Email VO', () => {
 	it('should create an email when input is valid', () => {

@@ -1,6 +1,7 @@
 import fastifyCors from '@fastify/cors';
 import fastifyJwt from '@fastify/jwt';
 import fastify from 'fastify';
+import { tasksRoutes } from './routes/tasks.routes.js';
 import {
 	serializerCompiler,
 	validatorCompiler,
@@ -35,5 +36,8 @@ server.setErrorHandler((error, _request, reply) => {
 
 	return reply.status(500).send({ message: error.message });
 });
+
+server.register(tasksRoutes);
+
 
 export { server };
